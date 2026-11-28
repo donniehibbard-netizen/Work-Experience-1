@@ -1,5 +1,39 @@
 /* Calico Media marketing site */
+@font-face {
+  font-family: "Inter";
+  src: url("./font/Inter_18pt-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
+/* 2. Register the Bold font weight */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./font/Inter_18pt-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 3. Apply Inter globally to your body and set default weight */
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+}
+
+/* Ensure headings or bold tags use the 700 weight */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  font-weight: 700;
+}
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -404,12 +438,17 @@ img {
 
 /* Playbook */
 
-.playbook-grid {
+/* .playbook-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-}
+}  */
 
+.playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+} 
 /* Card grid */
 
 .card-grid {
