@@ -1,13 +1,14 @@
 @font-face {
   font-family: "MyCustomFont";
-  src: url(/public/css/font/Inter_18pt-Regular\ woff2.woff2) format("woff2");
+  src: url("./font/Inter_18pt-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "MyCustomFont";
-  src: url(/public/css/font/Inter_18pt-Bold\ woof2.woff2) format("woff2");
+  src: url("./font/Inter_18pt-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -44,7 +45,7 @@ a {
   color: var(--teal);
 }
 
- body {
+body {
   margin: 0;
   font-family: "MyCustomFont";
   font-weight: 400;
@@ -52,9 +53,8 @@ a {
   line-height: 1.6;
   color: var(--ink);
   background: var(--cream);
-} */
-
-h1,
+}
+*/ h1,
 h2,
 h3,
 h4 {
@@ -956,11 +956,11 @@ body.menu--open .menu {
     display: block;
   }
 
-  .playbook-grid {
+  /* .playbook-grid {
     display: flex;
     flex-direction: column;
     gap: 28px;
-  }
+  } */
 }
 
 @media (max-width: 480px) {
