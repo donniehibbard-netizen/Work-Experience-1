@@ -955,12 +955,6 @@ body.menu--open .menu {
   .btn__menu {
     display: block;
   }
-
-  /* .playbook-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  } */
 }
 
 @media (max-width: 480px) {
