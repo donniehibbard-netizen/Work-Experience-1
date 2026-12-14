@@ -1,5 +1,22 @@
 const form = document.getElementById("contact-form");
 const statusEl = document.getElementById("form-status");
+const loadedAtInput = document.getElementById("form-loaded-at");
+
+function stampFormLoadTime() {
+  if (loadedAtInput) {
+    loadedAtInput.value = String(Date.now());
+    console.log(loadedAtInput);
+  }
+}
+
+// function 3-10 finds the hidden timestamp input on form and writed the current time into it so server can check later how long fomr was open before submission
+
+// document.querySelector('[name="website"]').value = "test"; honeypot did chkout with console return "test"
+
+
+
+stampFormLoadTime() 
+
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -35,3 +52,5 @@ form.addEventListener("submit", async (event) => {
     button.disabled = false;
   }
 });
+
+///http://localhost:3000/contact.html   to test page

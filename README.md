@@ -33,3 +33,6 @@ In production `sendToSupport()` emails support@calicomedia.co. Locally it append
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+to get the site in browser/to test honeypot/timestamp
+http://localhost:3000/contact.html

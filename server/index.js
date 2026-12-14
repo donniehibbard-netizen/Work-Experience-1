@@ -1,15 +1,4 @@
-const path = require('path');
-const express = require('express');
-const { sendToSupport } = require('./support');
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
-
-app.post('/contact', (req, res) => {
+app.post('/contact', async (req, res) => {
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
@@ -18,12 +7,11 @@ app.post('/contact', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
 
-  sendToSupport({ name, email, message });
-  res.json({ ok: true });
+  try {
+    await sendToSupport({ name, email, message });
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('Contact submission error:', err);
+    return res.status(500).json({ ok: false, error: 'Could not send message.' });
+  }
 });
-
-app.listen(PORT, () => {
-  console.log(`Calico Media site running at http://localhost:${PORT}`);
-});
-
-

@@ -675,6 +675,7 @@ img {
   border-radius: 10px;
   background: var(--white);
   margin-bottom: 20px;
+  position: relative;
 }
 
 .contact-form textarea {
@@ -952,12 +953,12 @@ body.menu--open .menu {
 }
 
 @media (max-width: 480px) {
-  .site-header--home,
+
   .hero h1 {
     font-size: 24px;
   }
 
-  .site-header--home,
+
   .hero p {
     font-size: 16px;
   }
@@ -985,4 +986,15 @@ body.menu--open .menu {
     max-width: 100%;
     width: 100%;
   }
+}
+
+.contact-form {
+  position: relative;
+}
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
