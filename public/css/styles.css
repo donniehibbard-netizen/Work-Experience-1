@@ -953,11 +953,9 @@ body.menu--open .menu {
 }
 
 @media (max-width: 480px) {
-
   .hero h1 {
     font-size: 24px;
   }
-
 
   .hero p {
     font-size: 16px;
@@ -991,10 +989,10 @@ body.menu--open .menu {
 .contact-form {
   position: relative;
 }
-/* .hp-field {
+.hp-field {
   position: absolute;
   left: -9999px;
   width: 1px;
   height: 1px;
   overflow: hidden;
-} */
+}
