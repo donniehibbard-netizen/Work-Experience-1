@@ -7,7 +7,12 @@ const PORT = process.env.PORT || 3000;
 const MIN_SUBMIT_TIME_MS = 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "..")));
+app.use(express.urlencoded({ extended: false }));
+app.use(
+  express.static(path.join(__dirname, "..", "public"), {
+    extensions: ["html"],
+  }),
+);
 
 app.post("/contact", async (req, res) => {
   const { website, loadedAt, name, email, message } = req.body ?? {};
