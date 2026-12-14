@@ -1,15 +1,20 @@
 const path = require("path");
 const express = require("express");
+const { sendToSupport } = require("./support");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MIN_SUBMIT_TIME_MS = 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "../public")));
+app.use(express.static(path.join(__dirname, "..")));
 
 app.post("/contact", async (req, res) => {
-  const { website, loadedAt, name, email, message } = req.body;
+  const { website, loadedAt, name, email, message } = req.body ?? {};
+
+  const trimmedName = typeof name === "string" ? name.trim() : "";
+  const trimmedEmail = typeof email === "string" ? email.trim() : "";
+  const trimmedMessage = typeof message === "string" ? message.trim() : "";
 
   // 1. Honeypot check: silently drop if filled with non-whitespace text
   if (typeof website === "string" && website.trim()) {
@@ -19,7 +24,7 @@ app.post("/contact", async (req, res) => {
     });
   }
 
-  // 2. Timing check: convert loadedAt to a number and reject if submitted under 3s
+  // 2. Timing check: reject if submitted under MIN_SUBMIT_TIME_MS (3000 ms)
   const loadedAtMs = Number(loadedAt);
   const elapsedMs = Date.now() - loadedAtMs;
 
@@ -34,26 +39,30 @@ app.post("/contact", async (req, res) => {
     });
   }
 
-  // 3. Real validation & email sending for legitimate submissions
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  // 3. Real validation & support logging for legitimate submissions
+  if (!trimmedName || !trimmedEmail || !trimmedMessage) {
     return res.status(400).json({
       ok: false,
-      error: "Please fill out your name, email, and message.",
+      error: "Please fill in your name, email and message.",
     });
   }
 
   try {
-    // await sendContactEmail({ name, email, message });
+    await sendToSupport({
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage,
+    });
 
     return res.status(200).json({
       ok: true,
       message: "Thanks, we'll be in touch within one business day.",
     });
   } catch (err) {
-    console.error("Contact form error:", err);
+    console.error("Contact submission error:", err);
     return res.status(500).json({
       ok: false,
-      error: "Something went wrong. Please email hello@calicomedia.co instead.",
+      error: "Could not send message.",
     });
   }
 });
@@ -61,5 +70,3 @@ app.post("/contact", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
-
-///http://localhost:3000/contact.html   to test page

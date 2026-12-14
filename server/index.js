@@ -1,17 +1,69 @@
-app.post('/contact', async (req, res) => {
-  const name = (req.body.name || '').trim();
-  const email = (req.body.email || '').trim();
-  const message = (req.body.message || '').trim();
+const path = require("path");
+const express = require("express");
+const { sendToSupport } = require("./support");
 
-  if (!name || !email || !message) {
-    return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
+const app = express();
+const PORT = process.env.PORT || 3000;
+const MIN_SUBMIT_TIME_MS = 3000;
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "..")));
+
+app.post("/contact", async (req, res) => {
+  const { website, loadedAt, name, email, message } = req.body ?? {};
+
+  const trimmedName = typeof name === "string" ? name.trim() : "";
+  const trimmedEmail = typeof email === "string" ? email.trim() : "";
+  const trimmedMessage = typeof message === "string" ? message.trim() : "";
+
+  if (typeof website === "string" && website.trim()) {
+    return res.status(200).json({
+      ok: true,
+      message: "Thanks, we'll be in touch within one business day.",
+    });
+  }
+
+  const loadedAtMs = Number(loadedAt);
+  const elapsedMs = Date.now() - loadedAtMs;
+
+  if (
+    !Number.isFinite(loadedAtMs) ||
+    loadedAtMs <= 0 ||
+    elapsedMs < MIN_SUBMIT_TIME_MS
+  ) {
+    return res.status(200).json({
+      ok: true,
+      message: "Thanks, we'll be in touch within one business day.",
+    });
+  }
+
+  if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+    return res.status(400).json({
+      ok: false,
+      error: "Please fill in your name, email and message.",
+    });
   }
 
   try {
-    await sendToSupport({ name, email, message });
-    return res.json({ ok: true });
+    await sendToSupport({
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage,
+    });
+
+    return res.status(200).json({
+      ok: true,
+      message: "Thanks, we'll be in touch within one business day.",
+    });
   } catch (err) {
-    console.error('Contact submission error:', err);
-    return res.status(500).json({ ok: false, error: 'Could not send message.' });
+    console.error("Contact submission error:", err);
+    return res.status(500).json({
+      ok: false,
+      error: "Could not send message.",
+    });
   }
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
