@@ -1,5 +1,15 @@
 const form = document.getElementById("contact-form");
 const statusEl = document.getElementById("form-status");
+const loadedAtInput = document.getElementById("form-loaded-at");
+const MIN_SUBMIT_TIME_MS = 3000;
+
+function stampFormLoadTime() {
+  if (loadedAtInput) {
+    loadedAtInput.value = String(Date.now());
+  }
+}
+
+stampFormLoadTime();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -10,6 +20,24 @@ form.addEventListener("submit", async (event) => {
   statusEl.className = "form-status";
 
   const data = Object.fromEntries(new FormData(form));
+
+  const website = typeof data.website === "string" ? data.website.trim() : "";
+  const loadedAtMs = Number(data.loadedAt);
+  const elapsedMs = Date.now() - loadedAtMs;
+
+  if (
+    website ||
+    !Number.isFinite(loadedAtMs) ||
+    loadedAtMs <= 0 ||
+    elapsedMs < MIN_SUBMIT_TIME_MS
+  ) {
+    form.reset();
+    stampFormLoadTime();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add("form-status--success");
+    button.disabled = false;
+    return;
+  }
 
   try {
     const response = await fetch("/contact", {
@@ -24,6 +52,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     form.reset();
+    stampFormLoadTime();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add("form-status--success");
   } catch (error) {
